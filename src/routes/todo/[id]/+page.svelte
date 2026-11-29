@@ -3,7 +3,7 @@
 
 
     const { data } = $props()
-    let text = $state(data.task.text);
+    let text = $derived(data.task.text);
 </script>
 
 <h1> Edit your task </h1>

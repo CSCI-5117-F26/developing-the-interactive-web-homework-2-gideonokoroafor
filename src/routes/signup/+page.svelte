@@ -1,45 +1,36 @@
 <script lang="ts">
     import { authClient } from "#lib/auth-client.ts";
+	import SignupForm from "#lib/components/signup-form.svelte";
     import { goto } from "$app/navigation";
 
-    let name = $state("");
-    let email = $state("");
-    let password = $state("");
     let errorMsg = $state("");
     let loading = $state(false);
 
-    async function handleSignup(e: SubmitEvent) {
-        e.preventDefault();
+    async function handleSignup(name: string, email: string, password: string) {
+
         errorMsg = "";
         loading = true;
 
-        const { error } = await authClient.signUp.email(
-            { name, email, password },
-            {
-            onSuccess: () => {
-                goto("/todos");
-            },
-            onError: (ctx) => {
-                errorMsg = ctx.error.message;
-            },
+        try {
+            const {error} = await authClient.signUp.email({ name, email, password });
+            if(error){
+                errorMsg = error.message ?? "Signup failed.";
+                return;
             }
-        );
-
-        if (error) {
-            errorMsg = error.message ?? "Sign up failed.";
+            goto("/todos");
+        } finally {
+            loading = false;
         }
-        loading = false;
+
     }
 </script>
 
-<form onsubmit={handleSignup}>
-  <input type="text" bind:value={name} placeholder="Name" required />
-  <input type="email" bind:value={email} placeholder="Email" required />
-  <input type="password" bind:value={password} placeholder="Password" required />
-  {#if errorMsg}
-    <p>{errorMsg}</p>
-  {/if}
-  <button type="submit" disabled={loading}>
-    {loading ? "Signing up..." : "Sign Up"}
-  </button>
-</form>
+<div class="grid min-h-svh lg:grid-cols-1">
+	<div class="flex flex-col gap-4 p-6 md:p-10">
+		<div class="flex flex-1 items-center justify-center">
+			<div class="w-full max-w-xs">
+				<SignupForm onSignup={handleSignup} {errorMsg} {loading} />
+			</div>
+		</div>
+	</div>
+</div>

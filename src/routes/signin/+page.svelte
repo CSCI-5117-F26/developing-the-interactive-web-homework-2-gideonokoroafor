@@ -1,16 +1,15 @@
 <script lang="ts">
     import { authClient } from "#lib/auth-client.ts";
+	import LoginForm from "#lib/components/login-form.svelte";
     import { goto } from "$app/navigation";
 
-    let email = $state("");
-    let password = $state("");
     let errorMsg = $state("");
-    let loading = $state(false);
+    // let loading = $state(false);
 
-    async function handleSignin(e: SubmitEvent) {
-        e.preventDefault();
+    async function handleSignin(email: string, password: string) {
+        
         errorMsg = "";
-        loading = true;
+        // loading = true;
 
         const { error } = await authClient.signIn.email(
             { email, password },
@@ -25,19 +24,20 @@
         );
 
         if (error) {
-            errorMsg = error.message ?? "Sign up failed.";
+            errorMsg = error.message ?? "Sign in failed.";
         }
-        loading = false;
+        // loading = false;
     }
 </script>
 
-<form onsubmit={handleSignin}>
-  <input type="email" bind:value={email} placeholder="Email" required />
-  <input type="password" bind:value={password} placeholder="Password" required />
-  {#if errorMsg}
-    <p>{errorMsg}</p>
-  {/if}
-  <button type="submit" disabled={loading}>
-    {loading ? "Signing in..." : "Sign in"}
-  </button>
-</form>
+<div class="grid min-h-svh lg:grid-cols-1">
+    <div class="flex flex-col gap-4 p-6 md:p-10">
+        <div class="flex flex-1 items-center justify-center">
+            <div class="w-full max-w-xs">
+                <LoginForm onSignin={handleSignin} errorMsg={errorMsg} />
+            </div>
+        </div>
+    </div>
+
+</div>
+

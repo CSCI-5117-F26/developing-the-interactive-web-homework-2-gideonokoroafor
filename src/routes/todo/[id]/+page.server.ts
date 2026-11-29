@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ request, params }) => {
     const task = await db.collection('todos').findOne({_id: new ObjectId(todoId), userId: userID})
 
     if(!task){
-        return error(404, {error: 'Task not found'})
+        return error(404, 'Task not found')
     }
 
     return {
