@@ -69,7 +69,10 @@
                         name="categoryId"
                         bind:value={categoryId}
                     >
-                        <option value="">No category</option>
+                        {#each data.categories as category(category.id)}
+                            <option value={category.id}>{category.name}</option>
+                        {/each}
+                        
                     </select>
                 </div>
             </div>

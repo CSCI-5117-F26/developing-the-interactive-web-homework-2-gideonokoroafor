@@ -4,7 +4,7 @@
 
     const { data } = $props()
     let text = $derived(data.task.text);
-    let categoryId = $state("")
+    let categoryId = $derived(data.task.categoryId ?? "")
 
 </script>
 
@@ -26,7 +26,7 @@
     action="?/updateTask"
     use:enhance={() => {
         return async ({ update }) => {
-            await update();
+            await update({reset: false});
 
         };
     }}
@@ -57,7 +57,10 @@
                     name="categoryId"
                     bind:value={categoryId}
                 >
-                    <option value="">No category</option>
+                    <option value="">Select Category</option>
+                    {#each data.categories as category(category.id)}
+                            <option value={category.id}>{category.name}</option>
+                    {/each}
                 </select>
             </div>
         </div>
