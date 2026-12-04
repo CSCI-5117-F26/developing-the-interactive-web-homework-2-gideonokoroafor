@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TaskItem from '#lib/components/TaskItem.svelte';
 	import { page } from '$app/state';
 
     let { data } = $props()
@@ -32,18 +33,7 @@
 
 <div class="task-list">
     {#each data.todos as todo (todo.id)}
-        <div class="task-item is-flex is-align-items-center is-gap-3">
-            <input
-                type="checkbox"
-                checked={todo.completed}
-                aria-label="Completed task"
-                disabled
-            />
-
-            <span class="completed-task">
-                {todo.text}
-            </span>
-        </div>
+        <TaskItem taskId={todo.id} isCompleted={todo.completed} text={todo.text}/>
     {:else}
         <p class="has-text-grey has-text-centered py-5">
             No completed tasks yet.

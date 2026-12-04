@@ -25,6 +25,8 @@
         name={data.user.name}
         email={data.user.email}
         categories={data.categories}
+        createAction="?/createCategory"
+        deleteAction="?/deleteCategory"
         onLogout={handleLogout}
     />
 

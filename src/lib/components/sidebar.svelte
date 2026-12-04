@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { goto } from '$app/navigation';
     import { page } from '$app/state';
     import { Icon } from "svelte-icons-pack";
 	import { LuTrash2 } from "svelte-icons-pack/lu";
 
-    let { name, email, categories, onLogout }  = $props();
+    let { name, email, categories, createAction, deleteAction, onLogout }  = $props();
 
     let addCategory = $state(false)
     let category = $state("")
@@ -46,7 +47,7 @@
     {#if addCategory}
         <form 
             method="POST" 
-            action="/todos?/createCategory"
+            action={createAction}
             use:enhance={() => {
             return async ({ result, update }) => {
                 await update();
@@ -90,8 +91,21 @@
 
                 <form
                     method="POST"
-                    action="/todos?/deleteCategory"
-                    use:enhance
+                    action={deleteAction}
+                    use:enhance={()=> {
+                        const isCurrentCategory = page.params.category === category.id
+                        const destination = page.url.pathname.startsWith('/done') ? '/done' : '/todos'
+
+                        return async ({ result, update }) => {
+                            if(result.type === 'success' && isCurrentCategory){
+                                await goto(destination, {invalidateAll: true})
+                            } else {
+                                await update();
+                            }
+                        }
+                    }
+
+                    }
                 >
                     <input
                         type="hidden"

@@ -1,7 +1,8 @@
-import { redirect } from "@sveltejs/kit";
+import { redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { auth } from "#lib/server/auth.ts";
 import { db } from "#lib/mongo.server.ts";
+import { createTodo, deleteTodo, completeTodo, createCategory, deleteCategory } from "#lib/server/actions.ts";
 
 export const load: PageServerLoad = async ({ request }) => {
     const session = await auth.api.getSession({
@@ -21,3 +22,11 @@ export const load: PageServerLoad = async ({ request }) => {
         }))
     }
 }
+
+export const actions: Actions = {
+    create: createTodo,
+    delete: deleteTodo,
+    isCompleted: completeTodo,
+    createCategory,
+    deleteCategory
+};

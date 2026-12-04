@@ -132,6 +132,13 @@ a {
     border-color: var(--accent);
 }
 
+.truncate-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
 /* Navigation menu */
 
 .menu-list a {
@@ -191,7 +198,7 @@ a {
 }
 
 .categories {
-    max-height: 200px;
+    max-height: 100dvh;
     overflow-y: auto;
 }
 

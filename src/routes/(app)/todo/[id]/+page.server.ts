@@ -3,7 +3,7 @@ import { auth } from "#lib/server/auth.ts";
 import { db } from "#lib/mongo.server.ts";
 import type { PageServerLoad } from "./$types";
 import { ObjectId } from "mongodb";
-import { updateTodo } from "#lib/server/actions.ts";
+import { updateTodo, createCategory, deleteCategory } from "#lib/server/actions.ts";
 
 export const load: PageServerLoad = async ({ request, params }) => {
     const session = await auth.api.getSession({
@@ -31,6 +31,8 @@ export const load: PageServerLoad = async ({ request, params }) => {
 }
 
 export const actions: Actions = {
-	updateTask: updateTodo
+	updateTask: updateTodo,
+    createCategory,
+    deleteCategory
 };
 
