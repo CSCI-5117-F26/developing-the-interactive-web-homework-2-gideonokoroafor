@@ -1,0 +1,251 @@
+/* =========================
+   Design tokens
+   ========================= */
+
+:root {
+    /* Colors */
+    --bg: #1a1a1a;
+    --surface: #333333;
+    --sidebar: #252525;
+    --text: #eae2d6;
+    --muted: #a3a3a3;
+    --accent: #a99bcb;
+    --accent-hover: #bcb0d8;
+    --border: #444444;
+    --danger: #e57373;
+
+    /* Border radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+}
+
+/* =========================
+   Bulma theme
+   ========================= */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bulma-scheme-main: var(--bg);
+    --bulma-scheme-main-bis: var(--sidebar);
+    --bulma-scheme-main-ter: var(--surface);
+
+    --bulma-text: var(--text);
+    --bulma-text-strong: var(--text);
+    --bulma-text-weak: var(--muted);
+    --bulma-border: var(--border);
+
+    --bulma-radius: var(--radius-sm);
+    --bulma-radius-medium: var(--radius-md);
+    --bulma-radius-large: var(--radius-lg);
+
+    --bulma-primary-h: 258;
+    --bulma-primary-s: 32%;
+    --bulma-primary-l: 70%;
+
+    --bulma-link-h: 258;
+    --bulma-link-s: 32%;
+    --bulma-link-l: 70%;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    min-height: 100dvh;
+}
+
+a {
+    color: var(--accent);
+}
+
+.label,
+.title {
+    color: var(--text);
+}
+
+.has-text-grey {
+    color: var(--muted) !important;
+}
+
+/* Primary buttons */
+
+.button.is-primary {
+    background-color: var(--accent);
+    color: var(--bg);
+    border-color: transparent;
+}
+
+.button.is-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.button.is-primary:disabled {
+    background-color: var(--surface);
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* Ghost buttons */
+
+.button.is-ghost {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.button.is-ghost:hover,
+.button.is-ghost:focus-visible {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Form elements */
+
+.input,
+.textarea,
+.select select {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.input:focus,
+.textarea:focus,
+.select select:focus {
+    border-color: var(--accent);
+}
+
+.select:not(.is-multiple):not(.is-loading)::after {
+    border-color: var(--accent);
+}
+
+.truncate-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* Navigation menu */
+
+.menu-list a {
+    background: transparent;
+    color: var(--text);
+}
+
+.menu-list a:hover,
+.menu-list a.is-active {
+    background: var(--surface);
+    color: var(--accent);
+}
+
+/* =========================
+   Authentication layout
+   ========================= */
+
+.auth-page {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 350px;
+}
+
+.auth-form a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* =========================
+   Sidebar layout
+   ========================= */
+
+.sidebar {
+    width: 230px;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--sidebar);
+    padding: var(--space-lg);
+    overflow-y: auto;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-md);
+}
+
+.categories {
+    max-height: 100dvh;
+    overflow-y: auto;
+}
+
+/* =========================
+   Shared task styles
+   ========================= */
+
+.task-composer,
+.task-item {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+}
+
+.task-composer {
+    color: var(--muted);
+    border-radius: var(--radius-lg);
+}
+
+button.task-composer {
+    cursor: pointer;
+}
+
+button.task-composer:hover,
+.task-item:hover {
+    background: var(--sidebar);
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.task-item a {
+    color: var(--text);
+}
+
+.task-item input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+}
+
+.completed-task {
+    color: var(--muted);
+    text-decoration: line-through;
+}
